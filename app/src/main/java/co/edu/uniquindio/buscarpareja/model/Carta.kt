@@ -9,7 +9,7 @@ package co.edu.uniquindio.buscarpareja.model
  */
 data class Carta(
     val id: Int,
-    val valor: String,
+    val imagenRes: Int,
     val estaVolteada: Boolean = false,
     val estaEmparejada: Boolean = false
 )

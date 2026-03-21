@@ -9,36 +9,32 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import co.edu.uniquindio.buscarpareja.viewmodel.InicioViewModel
 
-/**
- * Pantalla de inicio del juego
- * Muestra las instrucciones y permite ingresar el nombre del jugador
- */
 @Composable
 fun PantallaInicio(
+    viewModel: InicioViewModel,
     onIniciarJuego: (String) -> Unit
 ) {
-    var nombre by remember { mutableStateOf("") }
-    var mostrarError by remember { mutableStateOf(false) }
-
+    val nombre = viewModel.nombre
+    val mostrarError = viewModel.mostrarError
+    
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Título del juego
         Text(
-            text = "🎮 Buscar Parejas",
+            text = "Buscar Parejas",
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
         )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Descripción del juego
+        
+        Spacer(modifier = Modifier.height(40.dp))
+        
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(
@@ -46,59 +42,51 @@ fun PantallaInicio(
             )
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(20.dp)
             ) {
                 Text(
-                    text = "¿Cómo jugar?",
+                    text = "¿Cómo Jugar?",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
+                
+                Spacer(modifier = Modifier.height(15.dp))
+                
                 Text(
-                    text = "• Encuentra todas las parejas de cartas\n" +
-                            "• Voltea dos cartas por turno\n" +
-                            "• Si coinciden, permanecen descubiertas\n" +
-                            "• Si no coinciden, se ocultan de nuevo\n" +
-                            "• ¡Completa el tablero en el menor número de movimientos!",
+                    text = "Encuentra todas las parejas de cartas\n" +
+                            "Voltea dos cartas por turno,\n" +
+                            "si coinciden, se desbloquean\n" +
+                            "y si no son iguales, se ocultan\n",
                     fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     lineHeight = 24.sp
                 )
             }
         }
-
+        
         Spacer(modifier = Modifier.height(32.dp))
-
-        // Campo de texto para el nombre
+        
         OutlinedTextField(
             value = nombre,
-            onValueChange = {
-                nombre = it
-                mostrarError = false
-            },
+            onValueChange = { viewModel.actualizarNombre(it) },
             label = { Text("Ingresa tu nombre") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             isError = mostrarError,
             supportingText = {
                 if (mostrarError) {
-                    Text("Por favor ingresa tu nombre")
+                    Text("por favor ingresa tu nombre")
                 }
             }
         )
-
+        
         Spacer(modifier = Modifier.height(24.dp))
-
-        // Botón para iniciar el juego
+        
         Button(
             onClick = {
-                if (nombre.isNotBlank()) {
-                    onIniciarJuego(nombre.trim())
-                } else {
-                    mostrarError = true
+                if (viewModel.validarNombre()) {
+                    onIniciarJuego(viewModel.obtenerNombre())
                 }
             },
             modifier = Modifier
@@ -106,7 +94,7 @@ fun PantallaInicio(
                 .height(56.dp)
         ) {
             Text(
-                text = "Iniciar Juego",
+                text = "Comenzar",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )

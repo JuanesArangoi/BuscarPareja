@@ -2,10 +2,11 @@ package co.edu.uniquindio.buscarpareja.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Paleta Morada / Rosa
+val PurplePrimary = Color(0xFF39165C)
+val PurpleLight = Color(0xFFE1BEE7)
+val PinkAccent = Color(0xFF490655)
+val PinkLight = Color(0xFFFCE4EC)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val DarkPurple = Color(0xFF8947D0)
+val DarkPink = Color(0xFF16062D)

@@ -3,34 +3,33 @@ package co.edu.uniquindio.buscarpareja.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import co.edu.uniquindio.buscarpareja.viewmodel.JuegoViewModel
+import co.edu.uniquindio.buscarpareja.viewmodel.ResultadosViewModel
 
-/**
- * Pantalla de resultados
- * Muestra el nombre del jugador y su puntaje final
- */
+// Pantalla de resultados: Muestra el nombre del jugador y su puntaje final
+
 @Composable
 fun PantallaResultados(
-    viewModel: JuegoViewModel,
+    viewModel: ResultadosViewModel,
+    nombre: String,
+    movimientos: Int,
     onVolverAJugar: () -> Unit
 ) {
-    val nombreJugador = viewModel.nombreJugador
-    val movimientos = viewModel.movimientos
-
-    // Calcular calificación basada en movimientos
-    val calificacion = when {
-        movimientos <= 12 -> "¡Excelente! 🏆"
-        movimientos <= 16 -> "¡Muy bien! ⭐"
-        movimientos <= 20 -> "¡Bien hecho! 👍"
-        else -> "¡Sigue practicando! 💪"
+    // Establecer los resultados al entrar a la pantalla
+    LaunchedEffect(Unit) {
+        viewModel.establecerResultados(nombre, movimientos)
     }
-
+    
+    val nombreJugador = viewModel.nombreJugador
+    val movimientosRealizados = viewModel.movimientos
+    val calificacion = viewModel.calificacion
+    
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -46,9 +45,9 @@ fun PantallaResultados(
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center
         )
-
+        
         Spacer(modifier = Modifier.height(32.dp))
-
+        
         // Tarjeta con resultados
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -74,13 +73,13 @@ fun PantallaResultados(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
-
+                
                 Spacer(modifier = Modifier.height(24.dp))
-
+                
                 Divider(color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.3f))
-
+                
                 Spacer(modifier = Modifier.height(24.dp))
-
+                
                 // Movimientos realizados
                 Text(
                     text = "Movimientos realizados",
@@ -88,14 +87,14 @@ fun PantallaResultados(
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Text(
-                    text = movimientos.toString(),
+                    text = movimientosRealizados.toString(),
                     fontSize = 48.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
-
+                
                 Spacer(modifier = Modifier.height(16.dp))
-
+                
                 // Calificación
                 Text(
                     text = calificacion,
@@ -106,9 +105,9 @@ fun PantallaResultados(
                 )
             }
         }
-
+        
         Spacer(modifier = Modifier.height(32.dp))
-
+        
         // Botón para volver a jugar
         Button(
             onClick = onVolverAJugar,

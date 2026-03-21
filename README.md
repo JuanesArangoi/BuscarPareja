@@ -4,10 +4,10 @@
 Este es un juego divertido para ejercitar la mente, las cartas se desbloquean y muestran diferentes íconos; tu objetivo es encontrar las parejas que coincidan. ¡Pon a prueba tu memoria y concentración mientras disfrutas de un reto entretenido! :D
 
 ## Características
-• 	Cartas con íconos coloridos y divertidos.
-• 	Mecánica sencilla solo voltea y busca las parejas correctas.
-• 	Ayuda a tener memoria visual y mejorar la atención.
-• 	Ideal para todas las edades.
+- Cartas con íconos coloridos y divertidos.
+- Mecánica sencilla solo voltea y busca las parejas correctas.
+- Ayuda a tener memoria visual y mejorar la atención.
+- Ideal para todas las edades.
  
 ## Cómo jugar?
 1. 	Haz clic en una carta para descubrir el ícono oculto.
